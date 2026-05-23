@@ -1,16 +1,20 @@
 name: Unanimously Approved
-
-on:
+'on':
   pull_request:
-    types: [opened, synchronize, reopened, review_requested, review_request_removed]
+    types:
+    - opened
+    - synchronize
+    - reopened
+    - review_requested
+    - review_request_removed
   pull_request_review:
-    types: [submitted, dismissed]
-
+    types:
+    - submitted
+    - dismissed
 jobs:
   unanimously-approved:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-latest
     timeout-minutes: 1
-
     steps:
-      - run: cat $GITHUB_EVENT_PATH
-      - uses: snow-actions/unanimously-approved@main
+    - run: cat $GITHUB_EVENT_PATH
+    - uses: snow-actions/unanimously-approved@main
